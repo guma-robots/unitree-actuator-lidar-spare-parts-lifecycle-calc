@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unitree Actuator, LiDAR &amp; Spare-Parts Lifecycle Calculator</title>
+  <meta name="description" content="Zero-dependency Python calculator for Unitree G1, R1, Go2, and B2 actuator, footpad, L1/Mid-360 LiDAR, battery lifecycle, shelf buffers, and user-quoted TCO." />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 880px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #111827; }
+    code, pre { background: #f3f4f6; border-radius: 6px; padding: 2px 6px; font-size: 0.92em; }
+    pre { padding: 14px; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: 18px 0; }
+    th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
+    th { background: #f9fafb; }
+    .links a { margin-right: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Unitree Actuator, LiDAR &amp; Spare-Parts Lifecycle Calculator</h1>
+  <p>Offline zero-dependency Python 3.9+ calculator for <code>G1 / R1 / Go2 / B2</code> actuator service intervals, footpad wear, <code>L1 / Mid-360</code> LiDAR shelf buffers, battery cycle retirement, and user-quoted TCO without fabricated catalog prices.</p>
+  <p class="links">
+    <a href="https://github.com/guma-robots/unitree-actuator-lidar-spare-parts-lifecycle-calc">GitHub Repository</a>
+    <a href="https://www.lllrobots.com/?utm_source=github_pages&utm_medium=docs&utm_campaign=unitree-actuator-lidar-spare-parts-lifecycle-calc">GUMA Robots</a>
+    <a href="https://goomrobot.com/?utm_source=github_pages&utm_medium=docs&utm_campaign=unitree-actuator-lidar-spare-parts-lifecycle-calc">GoOM Robot</a>
+    <a href="https://robotandpet.com/?utm_source=github_pages&utm_medium=docs&utm_campaign=unitree-actuator-lidar-spare-parts-lifecycle-calc">JiFuBao Pre-Owned 48-Pt Spares</a>
+  </p>
+  <h2>Fleet Buffer &amp; Wear Rules</h2>
+  <table>
+    <tr><th>Subsystem</th><th>Input Multipliers</th><th>Shelf Gate</th></tr>
+    <tr><td>Footpads</td><td><code>indoor_mat / concrete / gravel_outdoor</code></td><td><code>ceil(fleet_size / 2)</code> sets minimum</td></tr>
+    <tr><td>Actuators</td><td><code>dust_tier</code> &times; <code>torque_duty_factor</code></td><td><code>1</code> for 2-4 units, <code>2</code> for &gt;= 5 units (strict <code>REJECT</code>)</td></tr>
+    <tr><td>LiDAR</td><td><code>l1_uart / l1_eth / mid360_eth</code> + dust</td><td><code>1</code> hot-spare when <code>fleet_size &gt;= 3</code></td></tr>
+    <tr><td>Batteries</td><td><code>annual_cycles / rated_cycles</code> &amp; <code>Wh</code></td><td><code>1</code> spare per unit; <code>&gt;300 Wh</code> UN38.3 CAO warning</td></tr>
+  </table>
+  <h2>Run Locally</h2>
+  <pre>PYTHONPATH=src python3 -m unitree_spares_calc.cli demo
+PYTHONPATH=src python3 -m unitree_spares_calc.cli audit examples/b2_patrol_fleet_spares_pass.json --json</pre>
+</body>
+</html>

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-actuator-lidar-spare-parts-lifecycle-calc"
+version = "1.0.0"
+description = "Zero-dependency Python spare-parts lifecycle, actuator, footpad, L1/Mid-360 LiDAR, battery fade & TCO buffer calculator for Unitree G1/R1/Go2/B2 fleets"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "GUMA Robots Engineering", email = "opensource@lllrobots.com" }]
+keywords = ["unitree", "unitree-g1", "unitree-r1", "unitree-go2", "unitree-b2", "spare-parts", "actuator", "lidar", "tco", "python"]
+
+[project.scripts]
+unitree-spares-calc = "unitree_spares_calc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

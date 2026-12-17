@@ -1,0 +1,26 @@
+{
+  "fleet_id": "b2_understocked_gravel_fleet_reject",
+  "platform": "b2",
+  "fleet_size": 6,
+  "annual_operating_hours_per_unit": 1400.0,
+  "annual_cycles_per_unit": 450.0,
+  "rated_battery_cycles": 500.0,
+  "battery_wh": 2250.0,
+  "surface_type": "gravel_outdoor",
+  "dust_tier": "industrial_dust",
+  "torque_duty_factor": 1.35,
+  "lidar_model": "mid360_eth",
+  "strict_uptime": true,
+  "spares_on_hand": {
+    "footpads": 0,
+    "actuators": 0,
+    "lidar_modules": 0,
+    "batteries": 1
+  },
+  "part_quotes": {
+    "actuators": {
+      "pricing_mode": "custom_quote_only",
+      "unit_price_usd": null
+    }
+  }
+}
